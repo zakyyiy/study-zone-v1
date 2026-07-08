@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #0d0d14;
+  color: #f0eff8;
+}
+
+[data-theme="light"] body {
+  background: #f5f7fb;
+  color: #0f172a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.materi-content h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-top: 1.75rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  color: #c4b5fd;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.materi-content h2:first-child {
+  margin-top: 0;
+}
+
+.materi-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: #f0eff8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.materi-content h3::before {
+  content: '';
+  width: 4px;
+  height: 1.1rem;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a78bfa, #7c3aed);
+  display: inline-block;
+}
+
+.materi-content p {
+  margin-bottom: 1rem;
+  line-height: 1.85;
+  color: #d5d5e6;
+  font-size: 1rem;
+}
+
+.materi-content ul, .materi-content ol {
+  margin-left: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.materi-content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.materi-content ul > li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.materi-content ul > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #34d399);
+}
+
+.materi-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.materi-content ol > li::marker {
+  color: #a78bfa;
+  font-weight: 700;
+}
+
+.materi-content li {
+  line-height: 1.75;
+  color: #d5d5e6;
+  font-size: 0.98rem;
+}
+
+.materi-content b, .materi-content strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.materi-content sup, .materi-content sub {
+  color: #a78bfa;
+}
+
+.materi-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.materi-content table th {
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4b5fd;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.6rem 0.85rem;
+}
+
+.materi-content table td {
+  padding: 0.55rem 0.85rem;
+  color: #d5d5e6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.materi-content table tr:last-child td {
+  border-bottom: none;
+}
+
+.materi-content i, .materi-content em {
+  color: #e9d5ff;
+  font-style: italic;
+}
+
+.materi-content > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Light-mode normalization for StudyZone's glassmorphism-heavy UI.
+   Many components use custom arbitrary Tailwind colors, so these scoped
+   overrides keep the app readable without changing every individual class. */
+[data-theme="light"] .studyzone-shell {
+  background:
+    radial-gradient(42rem 26rem at 28% -10%, rgba(167, 139, 250, 0.16), transparent),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%) !important;
+  color: #0f172a;
+}
+
+[data-theme="light"] .studyzone-shell aside {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 18px 0 60px -36px rgba(79, 70, 229, 0.32) !important;
+}
+
+[data-theme="light"] .studyzone-shell nav {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="bg-[#0d0d14]"],
+[data-theme="light"] .studyzone-shell [class*="bg-[#1a1a2e]"],
+[data-theme="light"] .studyzone-shell [class*="bg-[#13131f]"] {
+  background: rgba(255, 255, 255, 0.74) !important;
+  box-shadow: 0 18px 48px -32px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="bg-[rgba(255,255,255,0.03)]"],
+[data-theme="light"] .studyzone-shell [class*="bg-[rgba(255,255,255,0.04)]"],
+[data-theme="light"] .studyzone-shell [class*="bg-[rgba(255,255,255,0.05)]"],
+[data-theme="light"] .studyzone-shell [class*="bg-[rgba(255,255,255,0.06)]"],
+[data-theme="light"] .studyzone-shell [class*="bg-[rgba(255,255,255,0.08)]"] {
+  background: rgba(255, 255, 255, 0.66) !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="border-[rgba(255,255,255"],
+[data-theme="light"] .studyzone-shell [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="text-[#f0eff8]"] {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="text-[#8b8aa0]"] {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="text-[#d5d5e6]"],
+[data-theme="light"] .studyzone-shell [class*="text-[#e2e2ec]"],
+[data-theme="light"] .studyzone-shell [class*="text-white/"] {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .studyzone-shell [class~="text-white"] {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="bg-gradient-to-r"][class~="text-white"],
+[data-theme="light"] .studyzone-shell [class*="bg-gradient-to-br"][class~="text-white"],
+[data-theme="light"] .studyzone-shell [style*="linear-gradient"][class~="text-white"],
+[data-theme="light"] .studyzone-shell button[class*="bg-[#a78bfa]"] {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .studyzone-shell [class*="bg-gradient-to-r"][class~="text-white"] *,
+[data-theme="light"] .studyzone-shell [class*="bg-gradient-to-br"][class~="text-white"] *,
+[data-theme="light"] .studyzone-shell [style*="linear-gradient"][class~="text-white"] * {
+  color: inherit !important;
+}
+
+[data-theme="light"] .studyzone-shell input,
+[data-theme="light"] .studyzone-shell select,
+[data-theme="light"] .studyzone-shell textarea {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(100, 116, 139, 0.22) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .studyzone-shell input::placeholder,
+[data-theme="light"] .studyzone-shell textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme="light"] .studyzone-shell .materi-content h3,
+[data-theme="light"] .studyzone-shell .materi-content b,
+[data-theme="light"] .studyzone-shell .materi-content strong {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .studyzone-shell .materi-content p,
+[data-theme="light"] .studyzone-shell .materi-content li,
+[data-theme="light"] .studyzone-shell .materi-content table td {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .studyzone-shell .materi-content table {
+  background: rgba(255, 255, 255, 0.72) !important;
+}
+
+[data-theme="light"] .studyzone-shell .recharts-cartesian-grid line {
+  stroke: rgba(15, 23, 42, 0.08) !important;
+}
+
+@keyframes mup {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85); }
+  60% { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes profile-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* Mobile safe area for bottom nav */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Chatbot FAB position adjustment on mobile (above bottom nav) */
+@media (max-width: 767px) {
+  .fab-button {
+    bottom: 80px !important;
+  }
+  .chat-popup {
+    bottom: 148px !important;
+    max-height: calc(100vh - 200px) !important;
+  }
+}
